@@ -9,10 +9,16 @@ import {
   Leaf, 
   Apple, 
   Gem, 
-  Users 
+  Users,
+  Sparkles 
 } from "lucide-react";
 
 const services = [
+  {
+    title: "Non-Touch Spinal Alignment",
+    icon: Sparkles,
+    description: "Energetic spinal and postural alignment without physical contact, cracking, or chiropractic manipulation"
+  },
   {
     title: "Acupuncture",
     icon: Target,
@@ -67,7 +73,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-background to-muted/30">
+    <section id="services" className="py-20 bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light text-foreground mb-6">

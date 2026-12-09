@@ -9,7 +9,7 @@ const Footer = () => {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Leaf className="w-8 h-8 text-sage" />
-              <span className="text-2xl font-light">ABXSOLUTU</span>
+              <span className="text-2xl font-light">ABXOLUTU</span>
             </div>
             <p className="text-forest-foreground/80 leading-relaxed max-w-md">
               A holistic healing sanctuary dedicated to integral well-being 
@@ -29,6 +29,11 @@ const Footer = () => {
               <li>
                 <a href="#services" className="hover:text-sage transition-colors">
                   Services
+                </a>
+              </li>
+              <li>
+                <a href="#spinal-alignment" className="hover:text-sage transition-colors">
+                  Spinal Alignment
                 </a>
               </li>
               <li>
@@ -59,7 +64,7 @@ const Footer = () => {
         
         <div className="border-t border-forest-foreground/20 mt-8 pt-8 text-center">
           <p className="text-forest-foreground/60">
-            © 2024 Abxsolutu. All rights reserved.
+            © {new Date().getFullYear()} ABXOLUTU. All rights reserved.
           </p>
         </div>
       </div>

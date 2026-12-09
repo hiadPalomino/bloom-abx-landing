@@ -3,7 +3,7 @@ import heroImage from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="about" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -20,12 +20,12 @@ const Hero = () => {
             BODY MIND ENERGY
           </h1>
           <h2 className="text-4xl md:text-6xl font-extralight text-primary mb-8">
-            ABXSOLUTU
+            ABXOLUTU
           </h2>
         </div>
         
         <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed font-light">
-          Abxsolutu is a sanctuary of holistic healing. Through ancient wisdom and modern practices, 
+          ABXOLUTU is a sanctuary of holistic healing. Through ancient wisdom and modern practices, 
           we guide you to reconnect with your natural essence.
         </p>
         
@@ -34,8 +34,8 @@ const Hero = () => {
           that address the physical, mental, emotional, and energetic aspects, we help you restore harmony and vitality on every level.
         </p>
         
-        <Button variant="healing" size="lg" className="text-lg px-12 py-4 rounded-full shadow-2xl">
-          Begin Your Journey
+        <Button asChild variant="healing" size="lg" className="text-lg px-12 py-4 rounded-full shadow-2xl">
+          <a href="#services">Begin Your Journey</a>
         </Button>
       </div>
     </section>
