@@ -4,15 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-// === WhatsApp (solo EN) ===
 // Número en formato internacional SIN "+" ni espacios
 const whatsappNumber = "51931205945";
 
-// Emojis con código Unicode para compatibilidad total en WhatsApp
-// 👋 = U+1F44B, ✨ = U+2728, 🙏 = U+1F64F
 const whatsappMessageEN =
   "Hi! I'm interested in your healing therapies. Could you share available schedules and how to book? Thank you!";
 
@@ -20,25 +17,68 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappMessageEN
 )}`;
 
+const therapyOptions = [
+  "Non-Touch Spinal Alignment",
+  "Acupuncture",
+  "Cupping Therapy",
+  "Moxibustion",
+  "Dowsing",
+  "Bioenergetic Balance",
+  "Osteopathy",
+  "Inca Chiropractic",
+  "Conscious Nutrition",
+  "Crystal Therapy",
+  "Family Constellations",
+  "General Inquiry",
+];
+
+const modalityOptions = ["In-Person", "At a Distance", "Either / Not sure yet"];
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
+    therapy: "Non-Touch Spinal Alignment",
+    modality: "In-Person",
     message: "",
   });
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const lines = [
+      `Hi ABXOLUTU! My name is ${formData.name.trim()}.`,
+      `I'm interested in: ${formData.therapy}`,
+      `Preferred modality: ${formData.modality}`,
+    ];
+
+    if (formData.message.trim()) {
+      lines.push(`Message: ${formData.message.trim()}`);
+    }
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
     toast({
-      title: "Message Sent",
-      description: "We will get back to you soon.",
+      title: "Opening WhatsApp",
+      description: "Your message is ready to send via WhatsApp.",
     });
-    setFormData({ name: "", email: "", message: "" });
+
+    setFormData({
+      name: "",
+      therapy: "Non-Touch Spinal Alignment",
+      modality: "In-Person",
+      message: "",
+    });
   };
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     setFormData((prev) => ({
       ...prev,
@@ -83,10 +123,9 @@ const Contact = () => {
                 <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10">
                   <Phone className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle className="text-lg font-medium">Phone</CardTitle>
+                <CardTitle className="text-lg font-medium">WhatsApp / Phone</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                {/* WhatsApp con mensaje en inglés y emojis asegurados */}
                 <a
                   href={whatsappLink}
                   target="_blank"
@@ -96,34 +135,25 @@ const Contact = () => {
                 >
                   +51 931 205 945
                 </a>
-
-                {/* (Opcional) Fallback para llamada directa */}
-                {/* <div className="mt-2 text-sm">
-                  <a
-                    href="tel:+51931205945"
-                    className="underline text-muted-foreground hover:text-foreground"
-                  >
-                    or call us
-                  </a>
-                </div> */}
               </CardContent>
             </Card>
           </div>
 
-          {/* Contact Form */}
+          {/* WhatsApp Booking Form */}
           <Card className="bg-card/70 backdrop-blur-sm border-sage/20">
             <CardHeader>
               <CardTitle className="text-2xl font-light text-center">
-                Send Us a Message
+                Book via WhatsApp
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
                   <Input
                     id="name"
                     name="name"
+                    placeholder="Your name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
@@ -132,33 +162,55 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
+                  <Label htmlFor="therapy">Therapy of Interest</Label>
+                  <select
+                    id="therapy"
+                    name="therapy"
+                    value={formData.therapy}
                     onChange={handleInputChange}
-                    required
-                    className="bg-background/50 border-sage/30 focus:border-primary"
-                  />
+                    className="flex h-10 w-full rounded-md border border-sage/30 bg-background/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus:border-primary"
+                  >
+                    {therapyOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
+                  <Label htmlFor="modality">Session Modality</Label>
+                  <select
+                    id="modality"
+                    name="modality"
+                    value={formData.modality}
+                    onChange={handleInputChange}
+                    className="flex h-10 w-full rounded-md border border-sage/30 bg-background/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus:border-primary"
+                  >
+                    {modalityOptions.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message (optional)</Label>
                   <Textarea
                     id="message"
                     name="message"
-                    rows={5}
+                    rows={4}
+                    placeholder="Tell us your preferred days/times or any questions..."
                     value={formData.message}
                     onChange={handleInputChange}
-                    required
                     className="bg-background/50 border-sage/30 focus:border-primary resize-none"
                   />
                 </div>
 
-                <Button type="submit" variant="healing" size="lg" className="w-full">
-                  Send Message
+                <Button type="submit" variant="healing" size="lg" className="w-full gap-2">
+                  <MessageCircle className="w-5 h-5" />
+                  Send via WhatsApp
                 </Button>
               </form>
             </CardContent>
