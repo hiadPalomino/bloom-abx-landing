@@ -10,7 +10,8 @@ import {
   Apple, 
   Gem, 
   Users,
-  Sparkles 
+  Sparkles,
+  Wind 
 } from "lucide-react";
 
 const services = [
@@ -18,6 +19,11 @@ const services = [
     title: "Non-Touch Spinal Alignment",
     icon: Sparkles,
     description: "Energetic spinal and postural alignment without physical contact, cracking, or chiropractic manipulation"
+  },
+  {
+    title: "Guided Deep Relaxation",
+    icon: Wind,
+    description: "Through deep serenity and inner focus, disconnect from daily stress, release emotional blocks, and activate your inner calm, clarity, and energetic renewal"
   },
   {
     title: "Acupuncture",
@@ -85,7 +91,7 @@ const Services = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (

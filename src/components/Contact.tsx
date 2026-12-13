@@ -19,6 +19,7 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
 const therapyOptions = [
   "Non-Touch Spinal Alignment",
+  "Guided Deep Relaxation",
   "Acupuncture",
   "Cupping Therapy",
   "Moxibustion",
